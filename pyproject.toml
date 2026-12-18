@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kai-embedded-fastapi-starter"
+version = "0.1.0"
+description = "Embed Multi-Tenant Kai for PostgreSQL (SQL proof + row-level security) in a FastAPI app."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+keywords = ["fastapi", "postgresql", "multi-tenant", "row-level-security", "text-to-sql", "nl-to-sql", "kaizen", "kai"]
+dependencies = [
+    "kaizen-ai-sdk>=0.25.0",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+]
+
+[project.optional-dependencies]
+# FastAPI's TestClient also needs httpx, which kaizen-ai-sdk already installs.
+dev = ["pytest>=8.0"]
+
+# This is an app, not a library: `pip install -e ".[dev]"` installs only the dependencies.
+[tool.setuptools]
+py-modules = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]  # lets the tests import app.main
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]

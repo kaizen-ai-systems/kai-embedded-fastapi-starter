@@ -1,0 +1,18 @@
+# Secrets: never commit real keys. (.env.example is safe; it has no secrets.)
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Misc
+.DS_Store
